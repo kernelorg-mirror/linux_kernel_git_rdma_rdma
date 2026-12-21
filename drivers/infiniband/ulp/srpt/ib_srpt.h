@@ -225,8 +225,8 @@ struct srpt_send_ioctx {
 	enum srpt_command_state	state;
 	struct se_cmd		cmd;
 	u32			buf_len;
-	u8			n_rdma;
-	u8			n_rw_ctx;
+	int			n_rdma;
+	int			n_rw_ctx;
 	bool			queue_status_only;
 	u8			sense_data[TRANSPORT_SENSE_BUFFER];
 };

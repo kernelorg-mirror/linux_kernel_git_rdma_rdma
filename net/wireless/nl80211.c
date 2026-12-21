@@ -9028,10 +9028,8 @@ static int nl80211_dump_station(struct sk_buff *skb,
 				/* this fails if the wdev is being removed */
 				wdev = __nl80211_lock_held_wdev(rdev, netns,
 								wdev);
-				if (IS_ERR(wdev)) {
-					err = PTR_ERR(wdev);
-					goto out_err;
-				}
+				if (IS_ERR(wdev))
+					return PTR_ERR(wdev);
 
 				/* try again locked now */
 				locked = true;
@@ -19671,6 +19669,9 @@ static int nl80211_add_link(struct sk_buff *skb, struct genl_info *info)
 	default:
 		return -EINVAL;
 	}
+
+	if (wdev->valid_links & BIT(link_id))
+		return -EALREADY;
 
 	if (!info->attrs[NL80211_ATTR_MAC] ||
 	    !is_valid_ether_addr(nla_data(info->attrs[NL80211_ATTR_MAC])))
